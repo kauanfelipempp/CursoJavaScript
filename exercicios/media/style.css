@@ -1,0 +1,173 @@
+:root {
+    --bg-1: #f6d365;
+    --bg-2: #fda085;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --accent-1: #667eea;
+    --accent-2: #764ba2;
+    --text: #222;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding: 24px;
+}
+
+.card {
+    width: min(460px, 96%);
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 26px 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.45rem;
+    color: var(--text);
+    text-align: center;
+    text-transform: capitalize;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #444;
+    font-weight: 600;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #e6e6e6;
+    font-size: 1rem;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .08s ease;
+}
+
+input[type="text"]:focus {
+    border-color: rgba(102, 126, 234, 0.9);
+    box-shadow: 0 8px 26px rgba(102, 126, 234, 0.12);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+#enter {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.18);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+}
+
+#enter:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(118, 75, 162, 0.22);
+}
+
+#resultado {
+    margin-top: 16px;
+    text-align: center;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--text);
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.06), rgba(118, 75, 162, 0.05));
+}
+
+.pf-wrapper {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+.pf-instr {
+    margin: 8px 0;
+    color: var(--text);
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.dinamicoenter {
+    display: block;
+    width: 100%;
+    /* Mudança: Ocupa a largura total */
+    margin-top: 16px;
+    /* Mudança: Aumenta a margem para separar */
+    padding: 12px 14px;
+    border-radius: 10px;
+    /* Mudança: Borda mais arredondada */
+    border: none;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    /* Mudança: Fonte maior */
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.18);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+}
+
+.dinamicoenter:hover {
+    transform: translateY(-3px);
+    /* Mudança: Efeito hover igual ao #enter */
+    box-shadow: 0 14px 30px rgba(118, 75, 162, 0.22);
+    /* Mudança: Sombra maior no hover */
+}
+
+.dinamicores2 {
+    margin-top: 16px;
+    /* Mudança: Margem igual ao #resultado */
+    text-align: center;
+    font-weight: 700;
+    padding: 10px;
+    /* Mudança: Padding igual ao #resultado */
+    border-radius: 8px;
+    /* Mudança: Borda igual ao #resultado */
+    color: var(--text);
+    /* Cor de fundo igual ao #resultado, mas com transparência um pouco menor para contraste */
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.06), rgba(118, 75, 162, 0.05));
+}
+
+@media (max-width:420px) {
+    .card {
+        padding: 18px 14px
+    }
+
+    h1 {
+        font-size: 1.25rem
+    }
+}
+
+/* small accessibility focus ring for keyboard users */
+input:focus {
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.06), 0 8px 26px rgba(102, 126, 234, 0.12)
+}

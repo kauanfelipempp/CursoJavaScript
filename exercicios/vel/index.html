@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Verificar Velocidade</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1><span class="badge" aria-hidden="true"></span> Qual velocidade estava o seu carro?</h1>
+
+        <div class="controls">
+            <input type="number" id="vel" placeholder="Digite a velocidade (km/h)">
+            <button id="verif">Verificar Velocidade</button>
+        </div>
+
+        <div id="sveloc" aria-live="polite" role="status">
+            <div class="speed-panel">
+                <div class="speed-msg">Resultado da sua consulta</div>
+            </div>
+            <div class="speed-bar" aria-hidden="true">
+                <div class="bar-fill"></div>
+            </div>
+        </div>
+
+        <p class="note">Limite padrão: 65 km/h</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

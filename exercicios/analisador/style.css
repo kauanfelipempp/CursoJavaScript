@@ -1,0 +1,165 @@
+/* Reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg: linear-gradient(135deg,#0f172a 0%, #0b1220 50%, #071126 100%);
+  --card: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.03);
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --text: #e6eef8;
+  --muted: #9fb2c8;
+  --success: #10b981;
+  --danger: #ef4444;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Fundo e centralização */
+body{
+  min-height:100vh;
+  background: var(--bg);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+
+/* Layout principal */
+.root{
+  width:100%;
+  max-width:880px;
+}
+
+/* Cartões */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+}
+
+/* Header */
+.header h1{
+  font-size:1.6rem;
+  letter-spacing:0.2px;
+  margin-bottom:6px;
+}
+.header p{
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+/* Controls */
+.controls{
+  display:grid;
+  grid-template-columns: 1fr 260px; /* mais espaço pro select */
+  gap:16px;
+  align-items:start;
+}
+
+/* força o label/entrada e botões na primeira coluna */
+label[for="numero"],
+#numero,
+.row {
+  grid-column: 1 / 2;
+}
+
+/* posiciona o label e o select na segunda coluna, alinhados ao topo */
+label[for="numadds"],
+#numadds {
+  grid-column: 2 / 3;
+  justify-self: stretch;
+  align-self: start;
+}
+
+.label{ display:block; color:var(--muted); margin-bottom:6px; font-weight:600; }
+
+.input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:var(--glass);
+  color:var(--text);
+  font-size:1rem;
+  outline:none;
+  transition: box-shadow .15s, transform .08s;
+}
+.input:focus{
+  box-shadow: 0 6px 18px rgba(124,58,237,0.15);
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.row{ 
+  grid-column: 1 / 2;
+  display:flex; 
+  gap:10px; 
+  margin-top:8px; 
+}
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border: none;
+  cursor:pointer;
+  font-weight:600;
+  color:white;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.4);
+}
+.btn.primary{ background: linear-gradient(90deg,var(--accent), #5b21b6); }
+.btn.primary:hover{ filter:brightness(1.04); transform: translateY(-2px); }
+.btn.accent{ background: linear-gradient(90deg,var(--accent-2), #0ea5a6); }
+.btn.accent:hover{ filter:brightness(1.04); transform: translateY(-2px); }
+
+/* Lista de números (select) - visual melhorado */
+.list{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  background: rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--text);
+  font-size:0.95rem;
+  min-height:140px;
+  max-height:260px;
+  align-self:stretch;
+  overflow:auto;
+  -webkit-appearance:none;
+  appearance:none;
+  transition: box-shadow .15s, transform .08s;
+}
+.list:focus{
+  box-shadow: 0 6px 18px rgba(6,182,212,0.08);
+  transform: translateY(-1px);
+  outline: none;
+}
+.list option{
+  padding:8px;
+  background: transparent;
+  color:var(--text);
+}
+
+/* Acessibilidade / foco para botões */
+.btn:focus{ outline: 2px solid rgba(124,58,237,0.14); outline-offset:2px; }
+
+/* Footer */
+.footer{ text-align:center; color:var(--muted); font-size:0.85rem; padding-top:6px; }
+.footer a{ color:var(--accent-2); text-decoration:none; font-weight:700; }
+.footer a:hover{ text-decoration:underline; filter:brightness(1.06); }
+
+/* Responsivo */
+@media (max-width:720px){
+  .controls{ grid-template-columns: 1fr; }
+  .row{ justify-content:space-between; grid-column:auto; }
+  .list{ height:110px; min-height:70px; max-height:220px; }
+  /* permite que label/select voltem para fluxo normal em telas pequenas */
+  label[for="numadds"],
+  #numadds { grid-column: auto; }
+}
+
+/* Pequenos estados opcionais (para quando implementar JS) */
+.result-item{ padding:8px 10px; border-radius:6px; background: rgba(255,255,255,0.02); margin-bottom:8px; color:var(--text); }
+.badge{ display:inline-block; padding:6px 8px; border-radius:999px; background:rgba(255,255,255,0.04); color:var(--muted); font-weight:700; font-size:0.85rem; }

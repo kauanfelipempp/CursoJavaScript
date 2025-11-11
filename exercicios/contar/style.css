@@ -1,0 +1,46 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: sans-serif;
+}
+
+
+body {
+    background-color: rgb(0, 119, 255);
+}
+
+section#formulario {
+    background-color: white;
+    margin: auto;
+    border-radius: 20px;
+    padding: 10px 10px 10px 0px;
+    width: 80%;
+    box-shadow: 5px 5px 5px black;
+
+}
+
+section#formulario>p {
+    padding: 20px;
+    text-align: left;
+
+}
+
+section#formulario>#res {
+    padding: 20px;
+    text-align: center;
+
+}
+
+section#formulario>input {
+    display: block;
+    margin-left: 20px;
+
+}
+
+
+h1 {
+    color: white;
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}

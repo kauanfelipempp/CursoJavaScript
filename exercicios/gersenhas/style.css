@@ -1,0 +1,203 @@
+:root {
+    --bg: #0a0a09;
+    --card: #0f1110;
+    --accent: #6ad6ff;
+    --muted: #9aa3a1;
+    --text: #f5efe6;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    background: linear-gradient(180deg, rgba(10, 10, 9, 1) 0%, rgba(6, 7, 6, 1) 100%);
+    color: var(--text);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+    color: var(--text);
+    font-size: 2rem;
+    letter-spacing: 0.6px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+
+section {
+    width: min(760px, 96%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    padding: 18px;
+    border-radius: 12px;
+}
+
+
+section h2 {
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+
+section#SecAdd {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+section#SecAdd>div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+/* inputs and select */
+input[type="text"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--glass);
+    color: var(--text);
+    outline: none;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    font-size: 0.95rem;
+}
+
+input[type="text"]:focus,
+select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(106, 214, 255, 0.06);
+    border-color: rgba(106, 214, 255, 0.45);
+}
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--glass);
+    color: var(--text);
+    outline: none;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    font-size: 0.95rem;
+}
+
+input[type="password"]:focus,
+select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(106, 214, 255, 0.06);
+    border-color: rgba(106, 214, 255, 0.45);
+}
+
+
+input#senha {
+    grid-column: 1 / -1;
+}
+
+
+button#addConta {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: #061017;
+    background: linear-gradient(180deg, var(--accent), #3fb6e0);
+    box-shadow: 0 8px 18px rgba(106, 214, 255, 0.12);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    justify-self: end;
+}
+
+button#addConta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(106, 214, 255, 0.18);
+}
+
+
+section+section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+select#Bconta {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.015));
+    color: var(--text);
+    max-width: 400px;
+}
+
+
+@media (max-width:560px) {
+    section#SecAdd>div {
+        grid-template-columns: 1fr;
+    }
+
+    button#addConta {
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    /* Ajuste da imagem em telas pequenas: posiciona perto do topo/direita */
+    img {
+        position: absolute;
+        right: 16px;
+        top: 12px;
+        transform: none;
+        width: 44px;
+    }
+}
+
+img {
+    width: 50px;
+    display: inline-block;
+    /* fixa a imagem na viewport ao lado do título (desktop) */
+    position: fixed;
+    top: 10px;
+    /* alinha com o espaçamento superior do body + h1 */
+    left: 32%;
+    transform: translateX(220px) translateY(50%);
+    transition: transform .12s ease, top .12s ease, left .12s ease;
+    z-index: 40;
+}
+
+footer a{
+    text-decoration: none;
+    color: var(--text);
+}
+footer a:hover{
+    text-decoration: underline;
+
+}
